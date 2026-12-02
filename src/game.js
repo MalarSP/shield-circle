@@ -11,6 +11,7 @@ const ui = {
   timer: document.getElementById("hud-timer"),
   hint: document.getElementById("hud-hint"),
   combo: document.getElementById("hud-combo"),
+  pauseBtn: document.getElementById("btn-pause"),
   muteBtn: document.getElementById("btn-mute"),
   restartBtn: document.getElementById("btn-restart"),
   popToast: document.getElementById("pop-toast"),
@@ -48,7 +49,7 @@ function dist(ax, ay, bx, by) {
 
 class ShieldCircleGame {
   constructor() {
-    this.state = "title"; // title | playing | level_transition | victory | gameover
+    this.state = "title"; // title | playing | paused | level_transition | victory | gameover
     this.levelId = 1;
     this.stageIndex = 0;
 
@@ -130,11 +131,13 @@ class ShieldCircleGame {
         this.keys.left = true;
       } else if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") {
         this.keys.right = true;
+      } else if (e.key === "p" || e.key === "P") {
+        this.togglePause();
       } else if (e.key === "r" || e.key === "R") {
         this.restartGame();
       } else if (e.key === "m" || e.key === "M") {
         this.toggleMute();
-      } else if ((e.key === " " || e.key === "Enter") && (this.state === "title" || this.state === "victory" || this.state === "gameover")) {
+      } else if ((e.key === " " || e.key === "Enter") && (this.state === "title" || this.state === "paused" || this.state === "victory" || this.state === "gameover")) {
         e.preventDefault();
         ui.overlayPrimaryBtn.click();
       }
@@ -148,6 +151,7 @@ class ShieldCircleGame {
       }
     });
 
+    ui.pauseBtn.addEventListener("click", () => this.togglePause());
     ui.muteBtn.addEventListener("click", () => this.toggleMute());
     ui.restartBtn.addEventListener("click", () => this.restartGame());
 
@@ -155,6 +159,8 @@ class ShieldCircleGame {
       sfx.ensureContext();
       if (this.state === "title") {
         this.startPlaying(1);
+      } else if (this.state === "paused") {
+        this.togglePause();
       } else if (this.state === "gameover") {
         this.startPlaying(this.levelId);
       } else if (this.state === "victory") {
@@ -171,6 +177,27 @@ class ShieldCircleGame {
   toggleMute() {
     const muted = sfx.toggleMute();
     ui.muteBtn.textContent = muted ? "SOUND: OFF" : "SOUND: ON";
+  }
+
+  togglePause() {
+    if (this.state === "playing") {
+      this.state = "paused";
+      this.keys.left = false;
+      this.keys.right = false;
+      this.showOverlay({
+        badge: `LEVEL ${this.levelId} OF ${TOTAL_LEVELS} · PAUSED`,
+        title: "GAME PAUSED",
+        desc: "Take a breather. Click RESUME or press P to jump right back into the action.",
+        primaryLabel: "RESUME",
+        secondaryLabel: "RESTART GAME",
+      });
+      this.syncHud();
+    } else if (this.state === "paused") {
+      this.state = "playing";
+      this.lastFrameTime = performance.now();
+      ui.overlay.classList.add("hidden");
+      this.syncHud();
+    }
   }
 
   restartGame() {
@@ -793,6 +820,8 @@ class ShieldCircleGame {
     ui.hp.innerHTML = hpHtml;
 
     ui.objective.textContent = `${this.levelProgress} / ${this.levelTotalGoal}`;
+    ui.pauseBtn.textContent = this.state === "paused" ? "RESUME" : "PAUSE";
+    ui.pauseBtn.disabled = this.state !== "playing" && this.state !== "paused";
   }
 
   render() {
