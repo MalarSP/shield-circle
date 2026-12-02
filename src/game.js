@@ -1,4 +1,4 @@
-const sfx = { ensureContext() {}, toggleMute() { return false; }, block() {}, bounce() {}, targetHit() {}, coreHit() {}, stepClear() {}, win() {}, lose() {} }; const { ARENA, LEVEL_CONFIGS, TOTAL_LEVELS, createSprites } = window.ShieldCircle;
+const { sfx, ARENA, LEVEL_CONFIGS, TOTAL_LEVELS, createSprites } = window.ShieldCircle;
 
 const canvas = document.getElementById("game-canvas");
 const ctx = canvas.getContext("2d");
