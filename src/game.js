@@ -287,10 +287,7 @@ class ShieldCircleGame {
     const nextLevel = this.levelId + 1;
     this.spawnParticles(ARENA.cx, ARENA.cy, "#34d399", 26, 220);
     this.spawnParticles(ARENA.cx, ARENA.cy, "#38bdf8", 22, 190);
-    this.showPopToast(
-      `LEVEL ${this.levelId} COMPLETE!`,
-      `CHANGING TO LEVEL ${nextLevel}...`
-    );
+    this.showBanner("LEVEL COMPLETE!", 1.8);
     this.syncHud();
   }
 
