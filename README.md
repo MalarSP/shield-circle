@@ -22,11 +22,12 @@ A single-screen 2D HTML5 Canvas arcade game where you rotate an orbital shield a
 - **CORE HP**: Core health pips (5 HP per level)
 - **BLOCKED**: Balls blocked out of the level goal
 - **SCORE & PRECISION BONUS**: Center green shield blocks boost combo multiplier up to x5
-- **SOUND / RESTART**: Instant audio toggle and restart button
+- **SOUND / PAUSE / RESTART**: Audio toggle (`M`), pause/resume (`P`), and instant restart (`R`)
 
 ## Controls
 - **Mouse / Touch**: Aim shield around the central core
 - **A / D** or **Left / Right Arrows**: Rotate shield
+- **P**: Pause / Resume game
 - **R**: Restart game
 - **M**: Toggle sound
 
