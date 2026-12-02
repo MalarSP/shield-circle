@@ -139,6 +139,41 @@ window.ShieldCircle = window.ShieldCircle || {};
     ctx.stroke();
   });
 
+  const emitter = makeCanvas(64, 64, (ctx, w, h) => {
+    const cx = w / 2;
+    const cy = h / 2;
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.fillStyle = "#1e293b";
+    ctx.strokeStyle = "#94a3b8";
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    for (let i = 0; i < 6; i++) {
+      const a = (i * Math.PI) / 3;
+      const r = 20;
+      const x = Math.cos(a) * r;
+      const y = Math.sin(a) * r;
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = "#fb7185";
+    ctx.beginPath();
+    ctx.arc(0, 0, 7, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Barrel pointer facing +X
+    ctx.fillStyle = "#334155";
+    ctx.strokeStyle = "#cbd5e1";
+    ctx.lineWidth = 1.8;
+    ctx.fillRect(10, -5, 14, 10);
+    ctx.strokeRect(10, -5, 14, 10);
+    ctx.restore();
+  });
+
   return {
       core,
       coreDamaged,
