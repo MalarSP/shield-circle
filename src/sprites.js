@@ -174,6 +174,42 @@ window.ShieldCircle = window.ShieldCircle || {};
     ctx.restore();
   });
 
+  const targetNode = makeCanvas(76, 76, (ctx, w, h) => {
+    const cx = w / 2;
+    const cy = h / 2;
+    const aura = ctx.createRadialGradient(cx, cy, 6, cx, cy, 35);
+    aura.addColorStop(0, "rgba(251, 191, 36, 0.45)");
+    aura.addColorStop(1, "rgba(251, 191, 36, 0)");
+    ctx.fillStyle = aura;
+    ctx.beginPath();
+    ctx.arc(cx, cy, 35, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.fillStyle = "#1e293b";
+    ctx.strokeStyle = "#fbbf24";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    for (let i = 0; i < 8; i++) {
+      const a = (i * Math.PI) / 4 + Math.PI / 8;
+      const r = 22;
+      const x = Math.cos(a) * r;
+      const y = Math.sin(a) * r;
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = "#fde68a";
+    ctx.beginPath();
+    ctx.arc(0, 0, 9, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  });
+
   const staticObstacle = makeCanvas(72, 72, (ctx, w, h) => {
     const cx = w / 2;
     const cy = h / 2;
@@ -243,7 +279,8 @@ window.ShieldCircle = window.ShieldCircle || {};
       projectileFast,
       projectileReflected,
       emitter,
-            staticObstacle,
+      targetNode,
+      staticObstacle,
       dynamicHazard,
     };
   }
