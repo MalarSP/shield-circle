@@ -8,9 +8,77 @@
 </head>
 <body>
   <div class="app-shell">
+    <header class="hud-bar" aria-label="Game HUD">
+      <div class="hud-brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <div>
+          <h1>SHIELD CIRCLE</h1>
+          <span class="brand-sub">G0113 CORE</span>
+        </div>
+      </div>
+
+      <div class="hud-metrics">
+        <div class="metric-card">
+          <span class="metric-label">LEVEL</span>
+          <span id="hud-level" class="metric-value">1 / 5</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">CORE HP</span>
+          <div id="hud-hp" class="hp-pips" aria-label="Core health"></div>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">BLOCKED</span>
+          <span id="hud-objective" class="metric-value">0 / 20</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">SCORE</span>
+          <span id="hud-score" class="metric-value">0000</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">TIME</span>
+          <span id="hud-timer" class="metric-value">00:00</span>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="btn-mute" class="hud-btn" type="button" title="Toggle Sound Effects (M)">SOUND: ON</button>
+        <button id="btn-restart" class="hud-btn hud-btn-primary" type="button" title="Restart Game (R)">RESTART</button>
+      </div>
+    </header>
+
     <main class="stage-wrap">
       <canvas id="game-canvas" width="900" height="600" aria-label="Shield Circle Game Arena"></canvas>
+
+      <div id="overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="overlay-title">
+        <div class="overlay-card">
+          <div id="overlay-badge" class="overlay-badge">ARCADE · EASY</div>
+          <h2 id="overlay-title">SHIELD CIRCLE</h2>
+          <p id="overlay-desc" class="overlay-desc">
+            Rotate the orbital shield around the central core to block incoming projectiles.
+          </p>
+          <div id="overlay-stats" class="overlay-stats hidden"></div>
+          <div class="controls-hint">
+            <span><strong>Mouse / Touch</strong> Aim Shield</span>
+            <span><strong>A / D</strong> or <strong>← / →</strong> Rotate</span>
+            <span><strong>R</strong> Restart</span>
+          </div>
+          <div class="overlay-buttons">
+            <button id="overlay-primary-btn" class="action-btn action-btn-primary" type="button">START LEVEL 1</button>
+            <button id="overlay-secondary-btn" class="action-btn action-btn-secondary hidden" type="button">RESTART GAME</button>
+          </div>
+        </div>
+      </div>
     </main>
+
+    <footer class="status-strip">
+      <span id="hud-hint">Move mouse or press A/D (←/→) to rotate your shield around the core.</span>
+      <span id="hud-combo" class="combo-pill">PRECISION BONUS: x1</span>
+    </footer>
   </div>
+
+  <script defer src="src/audio.js"></script>
+  <script defer src="src/sprites.js"></script>
+  <script defer src="src/levels.js"></script>
+  <script defer src="src/game.js"></script>
 </body>
 </html>
