@@ -34,7 +34,7 @@ function makeTargets(positions, maxHp) {
   }));
 }
 
-window.ShieldCircle.TOTAL_LEVELS = 4;
+window.ShieldCircle.TOTAL_LEVELS = 5;
 
 window.ShieldCircle.LEVEL_CONFIGS = {
   1: {
@@ -367,5 +367,105 @@ window.ShieldCircle.LEVEL_CONFIGS = {
         ],
       },
     ],
-  }
+  },
+
+  5: {
+    id: 5,
+    name: "LEVEL 5 · OMEGA CORE FINALE",
+    introDesc:
+      "The ultimate Shield Circle test: 6-way hex barrages, mirror prisms, and quad simultaneous targets.",
+    coreHp: 5,
+    shieldArc: Math.PI * 0.32,
+    sweetArc: Math.PI * 0.14,
+    stages: [
+      {
+        title: "OMEGA RING",
+        hint: "Hex emitters + 3 dynamic hazards. Block precision bolts!",
+        mode: "blocks",
+        goalBlocks: 9,
+        fireInterval: 0.96,
+        projectileSpeed: 260,
+        emitters: ringPositions(6, 305, 210, Math.PI / 6),
+        dynamicHazards: [
+          { orbitRadius: 180, angle: 0, angularSpeed: 1.2, radius: 18 },
+          { orbitRadius: 180, angle: (Math.PI * 2) / 3, angularSpeed: 1.2, radius: 18 },
+          { orbitRadius: 180, angle: (Math.PI * 4) / 3, angularSpeed: 1.2, radius: 18 },
+        ],
+        pattern: "zigzag_direct",
+      },
+      {
+        title: "MIRROR MAZE",
+        hint: "4 static bounce prisms + 3 orbiting hazards!",
+        mode: "blocks",
+        goalBlocks: 9,
+        fireInterval: 0.98,
+        projectileSpeed: 260,
+        emitters: [
+          { x: 145, y: 125 },
+          { x: 755, y: 125 },
+          { x: 145, y: 475 },
+          { x: 755, y: 475 },
+        ],
+        staticObstacles: [
+          { x: 315, y: 205, radius: 22, role: "deflector" },
+          { x: 585, y: 205, radius: 22, role: "deflector" },
+          { x: 315, y: 395, radius: 22, role: "deflector" },
+          { x: 585, y: 395, radius: 22, role: "deflector" },
+        ],
+        dynamicHazards: [
+          { orbitRadius: 162, angle: 0.5, angularSpeed: -1.2, radius: 18 },
+          { orbitRadius: 162, angle: 2.6, angularSpeed: -1.2, radius: 18 },
+          { orbitRadius: 162, angle: 4.7, angularSpeed: -1.2, radius: 18 },
+        ],
+        pattern: "deflector_mix",
+      },
+      {
+        title: "QUAD TARGETS",
+        hint: "4 target nodes online! Reflect bolts to shut down ALPHA–DELTA.",
+        mode: "targets",
+        fireInterval: 2.05,
+        projectileSpeedA: 290,
+        projectileSpeedB: 192,
+        targets: makeTargets(
+          [
+            { x: 160, y: 145 },
+            { x: 740, y: 145 },
+            { x: 740, y: 455 },
+            { x: 160, y: 455 },
+          ],
+          3
+        ),
+        dynamicHazards: [
+          { orbitRadius: 182, angle: 0.3, angularSpeed: 1.15, radius: 18 },
+          { orbitRadius: 182, angle: Math.PI + 0.3, angularSpeed: 1.15, radius: 18 },
+        ],
+      },
+      {
+        title: "FINAL PROTOCOL",
+        hint: "FINAL STAND! Destroy all 4 Omega Targets to beat Shield Circle!",
+        mode: "targets",
+        fireInterval: 1.95,
+        projectileSpeedA: 295,
+        projectileSpeedB: 195,
+        targets: makeTargets(
+          [
+            { x: 150, y: 155 },
+            { x: 750, y: 155 },
+            { x: 750, y: 445 },
+            { x: 150, y: 445 },
+          ],
+          4
+        ),
+        staticObstacles: [
+          { x: 450, y: 170, radius: 20, role: "deflector" },
+          { x: 450, y: 430, radius: 20, role: "deflector" },
+        ],
+        dynamicHazards: [
+          { orbitRadius: 205, angle: 0, angularSpeed: 1.25, radius: 18 },
+          { orbitRadius: 205, angle: (Math.PI * 2) / 3, angularSpeed: 1.25, radius: 18 },
+          { orbitRadius: 205, angle: (Math.PI * 4) / 3, angularSpeed: 1.25, radius: 18 },
+        ],
+      },
+    ],
+  },
 };
