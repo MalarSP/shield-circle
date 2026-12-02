@@ -2,6 +2,13 @@
 
 A single-screen 2D HTML5 Canvas arcade game where you rotate an orbital shield around a central core to block incoming projectiles across 5 escalating levels.
 
+## Levels
+1. **Level 1 · Core Calibration**: Direct corridor blocks, cardinal sweeps, and static obstacle bounces.
+2. **Level 2 · Dual Targets & Hazards**: Dual simultaneous target nodes and orbiting dynamic hazards.
+3. **Level 3 · Tri-Vector Siege**: Triangular emitter vectors, counter-orbiting hazards, and triple targets.
+4. **Level 4 · Precision Gauntlet**: Hexagonal pulse rings and reinforced target relays.
+5. **Level 5 · Omega Core Finale**: Mirror mazes and quad simultaneous targets.
+
 ## Controls
 - **Mouse / Touch**: Aim shield around the central core
 - **A / D** or **Left / Right Arrows**: Rotate shield
