@@ -241,6 +241,58 @@ body {
   animation: popCardIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
+.pop-toast {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.6);
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.95), rgba(14, 165, 233, 0.95));
+  color: #031521;
+  border: 2px solid #a7f3d0;
+  border-radius: 18px;
+  padding: 20px 34px;
+  text-align: center;
+  box-shadow: 0 18px 50px rgba(16, 185, 129, 0.45);
+  pointer-events: none;
+  opacity: 0;
+  z-index: 10;
+}
+
+.pop-toast.active {
+  animation: toastPop 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes toastPop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.55);
+  }
+  65% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+.pop-toast-title {
+  font-size: 1.55rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  line-height: 1.15;
+}
+
+.pop-toast-sub {
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #06283d;
+}
+
 .overlay-badge {
   display: inline-block;
   font-family: var(--font-mono);
