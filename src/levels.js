@@ -34,7 +34,7 @@ function makeTargets(positions, maxHp) {
   }));
 }
 
-window.ShieldCircle.TOTAL_LEVELS = 1;
+window.ShieldCircle.TOTAL_LEVELS = 2;
 
 window.ShieldCircle.LEVEL_CONFIGS = {
   1: {
@@ -121,6 +121,90 @@ window.ShieldCircle.LEVEL_CONFIGS = {
           { x: 585, y: 395, radius: 24, role: "deflector" },
         ],
         pattern: "deflector_mix",
+      },
+    ],
+  },
+
+  2: {
+    id: 2,
+    name: "LEVEL 2 · DUAL TARGETS & HAZARDS",
+    introDesc:
+      "Dual simultaneous targets fire paired salvos while orbiting dynamic hazards bend trajectories mid-flight.",
+    coreHp: 5,
+    shieldArc: Math.PI * 0.42,
+    sweetArc: Math.PI * 0.18,
+    stages: [
+      {
+        title: "TWIN SIGNALS",
+        hint: "Block dual simultaneous shots to reflect bolts into ALPHA & BETA!",
+        mode: "targets",
+        fireInterval: 2.25,
+        projectileSpeedA: 245,
+        projectileSpeedB: 168,
+        targets: makeTargets(
+          [
+            { x: 155, y: 215 },
+            { x: 745, y: 385 },
+          ],
+          3
+        ),
+        staticObstacles: [
+          { x: 450, y: 120, radius: 20, role: "pillar" },
+          { x: 450, y: 480, radius: 20, role: "pillar" },
+        ],
+      },
+      {
+        title: "ORBITING HAZARD",
+        hint: "Watch the moving HAZARD drone — it deflects shots mid-flight!",
+        mode: "blocks",
+        goalBlocks: 6,
+        fireInterval: 1.28,
+        projectileSpeed: 205,
+        emitters: ringPositions(4, 295, 200, Math.PI / 4),
+        dynamicHazards: [{ orbitRadius: 178, angle: 0.3, angularSpeed: 0.9, radius: 20 }],
+        pattern: "sequential_direct",
+      },
+      {
+        title: "DUAL DEFLECTORS",
+        hint: "Neutralize both targets while dodging orbiting hazard deflections!",
+        mode: "targets",
+        fireInterval: 2.25,
+        projectileSpeedA: 255,
+        projectileSpeedB: 172,
+        targets: makeTargets(
+          [
+            { x: 155, y: 215 },
+            { x: 745, y: 385 },
+          ],
+          3
+        ),
+        dynamicHazards: [
+          { orbitRadius: 182, angle: 0.4, angularSpeed: 0.85, radius: 20 },
+          { orbitRadius: 182, angle: Math.PI + 0.4, angularSpeed: 0.85, radius: 20 },
+        ],
+      },
+      {
+        title: "TWIN OVERDRIVE",
+        hint: "Center green blocks earn bonus score and combo!",
+        mode: "targets",
+        fireInterval: 2.15,
+        projectileSpeedA: 265,
+        projectileSpeedB: 175,
+        targets: makeTargets(
+          [
+            { x: 165, y: 390 },
+            { x: 735, y: 210 },
+          ],
+          4
+        ),
+        staticObstacles: [
+          { x: 450, y: 120, radius: 20, role: "pillar" },
+          { x: 450, y: 480, radius: 20, role: "pillar" },
+        ],
+        dynamicHazards: [
+          { orbitRadius: 184, angle: 1.0, angularSpeed: -0.95, radius: 20 },
+          { orbitRadius: 184, angle: Math.PI + 1.0, angularSpeed: -0.95, radius: 20 },
+        ],
       },
     ],
   }
