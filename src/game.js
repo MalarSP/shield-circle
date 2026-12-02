@@ -59,6 +59,7 @@ class ShieldCircleGame {
     this.coreHp = 5;
     this.maxCoreHp = 5;
     this.score = 0;
+    this.bestScore = this.loadBestScore();
     this.totalElapsed = 0;
     this.levelElapsed = 0;
 
@@ -377,9 +378,29 @@ class ShieldCircleGame {
     });
   }
 
+  loadBestScore() {
+    try {
+      return Math.max(0, Number(localStorage.getItem("shield_circle_best_score")) || 0);
+    } catch {
+      return 0;
+    }
+  }
+
+  updateBestScore() {
+    if (this.score > this.bestScore) {
+      this.bestScore = this.score;
+      try {
+        localStorage.setItem("shield_circle_best_score", String(this.bestScore));
+      } catch {
+        // Ignore storage restrictions
+      }
+    }
+  }
+
   showVictoryOverlay() {
     this.state = "victory";
     this.hidePopToast();
+    this.updateBestScore();
     sfx.win();
     this.showOverlay({
       badge: `ALL ${TOTAL_LEVELS} LEVELS COMPLETE`,
@@ -389,8 +410,8 @@ class ShieldCircleGame {
       primaryLabel: "PLAY AGAIN",
       stats: [
         { label: "FINAL SCORE", value: String(this.score).padStart(4, "0") },
+        { label: "BEST SCORE", value: String(this.bestScore).padStart(4, "0") },
         { label: "TOTAL TIME", value: formatTime(this.totalElapsed) },
-        { label: "BLOCKS", value: String(this.totalBlocks) },
       ],
     });
   }
@@ -398,6 +419,7 @@ class ShieldCircleGame {
   showGameOverOverlay() {
     this.state = "gameover";
     this.hidePopToast();
+    this.updateBestScore();
     sfx.lose();
     this.showOverlay({
       badge: `CORE BREACHED · LEVEL ${this.levelId}`,
@@ -408,7 +430,7 @@ class ShieldCircleGame {
       secondaryLabel: this.levelId > 1 ? "RESTART FROM LEVEL 1" : null,
       stats: [
         { label: "SCORE", value: String(this.score).padStart(4, "0") },
-        { label: "TIME", value: formatTime(this.totalElapsed) },
+        { label: "BEST SCORE", value: String(this.bestScore).padStart(4, "0") },
         { label: "BLOCKS", value: String(this.totalBlocks) },
       ],
     });
