@@ -998,10 +998,24 @@ class ShieldCircleGame {
     }
 
     for (const bolt of this.reflectedBolts) {
+      ctx.strokeStyle = "rgba(52, 211, 153, 0.45)";
+      ctx.lineWidth = 4;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(bolt.x, bolt.y);
+      ctx.lineTo(bolt.x - bolt.vx * 0.045, bolt.y - bolt.vy * 0.045);
+      ctx.stroke();
       ctx.drawImage(sprites.projectileReflected, bolt.x - 18, bolt.y - 18);
     }
 
     for (const p of this.projectiles) {
+      ctx.strokeStyle = p.kind === "fast" ? "rgba(251, 191, 36, 0.38)" : "rgba(251, 113, 133, 0.38)";
+      ctx.lineWidth = 4;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(p.x, p.y);
+      ctx.lineTo(p.x - p.vx * 0.06, p.y - p.vy * 0.06);
+      ctx.stroke();
       const sprite = p.kind === "fast" ? sprites.projectileFast : sprites.projectileNormal;
       ctx.drawImage(sprite, p.x - 18, p.y - 18);
     }
