@@ -34,7 +34,7 @@ function makeTargets(positions, maxHp) {
   }));
 }
 
-window.ShieldCircle.TOTAL_LEVELS = 2;
+window.ShieldCircle.TOTAL_LEVELS = 3;
 
 window.ShieldCircle.LEVEL_CONFIGS = {
   1: {
@@ -205,6 +205,84 @@ window.ShieldCircle.LEVEL_CONFIGS = {
           { orbitRadius: 184, angle: 1.0, angularSpeed: -0.95, radius: 20 },
           { orbitRadius: 184, angle: Math.PI + 1.0, angularSpeed: -0.95, radius: 20 },
         ],
+      },
+    ],
+  },
+
+  3: {
+    id: 3,
+    name: "LEVEL 3 · TRI-VECTOR SIEGE",
+    introDesc:
+      "Three-way triangular vectors, counter-orbiting hazards, and triple target relays push your reaction speed.",
+    coreHp: 5,
+    shieldArc: Math.PI * 0.38,
+    sweetArc: Math.PI * 0.16,
+    stages: [
+      {
+        title: "TRIANGLE LOCK",
+        hint: "Three emitters encircle the core. Block rapid shots!",
+        mode: "blocks",
+        goalBlocks: 7,
+        fireInterval: 1.15,
+        projectileSpeed: 220,
+        emitters: ringPositions(3, 290, 210, -Math.PI / 2),
+        staticObstacles: ringPositions(3, 150, 150, Math.PI / 6).map((p) => ({
+          ...p,
+          radius: 18,
+          role: "pillar",
+        })),
+        pattern: "sequential_direct",
+      },
+      {
+        title: "PINBALL ARENA",
+        hint: "Static bounce prisms combined with an orbiting hazard!",
+        mode: "blocks",
+        goalBlocks: 7,
+        fireInterval: 1.18,
+        projectileSpeed: 225,
+        emitters: [
+          { x: 150, y: 130 },
+          { x: 750, y: 130 },
+          { x: 150, y: 470 },
+          { x: 750, y: 470 },
+        ],
+        staticObstacles: [
+          { x: 315, y: 205, radius: 22, role: "deflector" },
+          { x: 585, y: 205, radius: 22, role: "deflector" },
+          { x: 315, y: 395, radius: 22, role: "deflector" },
+          { x: 585, y: 395, radius: 22, role: "deflector" },
+        ],
+        dynamicHazards: [{ orbitRadius: 162, angle: 0, angularSpeed: 1.05, radius: 19 }],
+        pattern: "deflector_mix",
+      },
+      {
+        title: "COUNTER ORBIT",
+        hint: "Dual vertical targets with counter-rotating hazards!",
+        mode: "targets",
+        fireInterval: 2.1,
+        projectileSpeedA: 270,
+        projectileSpeedB: 180,
+        targets: makeTargets(
+          [
+            { x: 245, y: 135 },
+            { x: 655, y: 465 },
+          ],
+          4
+        ),
+        dynamicHazards: [
+          { orbitRadius: 172, angle: 0.2, angularSpeed: 1.0, radius: 19 },
+          { orbitRadius: 205, angle: 2.8, angularSpeed: -0.9, radius: 19 },
+        ],
+      },
+      {
+        title: "TRIPLE TARGETS",
+        hint: "Three active targets (ALPHA, BETA, GAMMA)! Neutralize all 3.",
+        mode: "targets",
+        fireInterval: 2.35,
+        projectileSpeedA: 275,
+        projectileSpeedB: 185,
+        targets: makeTargets(ringPositions(3, 290, 200, -Math.PI / 2), 3),
+        dynamicHazards: [{ orbitRadius: 180, angle: 0.5, angularSpeed: 0.95, radius: 19 }],
       },
     ],
   }
