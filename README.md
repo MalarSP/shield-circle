@@ -9,6 +9,13 @@ A single-screen 2D HTML5 Canvas arcade game where you rotate an orbital shield a
 4. **Level 4 · Precision Gauntlet**: Hexagonal pulse rings and reinforced target relays.
 5. **Level 5 · Omega Core Finale**: Mirror mazes and quad simultaneous targets.
 
+## HUD & Scoring
+- **LEVEL**: Current level (1 / 5 through 5 / 5)
+- **CORE HP**: Core health pips (5 HP per level)
+- **BLOCKED**: Balls blocked out of the level goal
+- **SCORE & PRECISION BONUS**: Center green shield blocks boost combo multiplier up to x5
+- **SOUND / RESTART**: Instant audio toggle and restart button
+
 ## Controls
 - **Mouse / Touch**: Aim shield around the central core
 - **A / D** or **Left / Right Arrows**: Rotate shield
