@@ -34,7 +34,7 @@ function makeTargets(positions, maxHp) {
   }));
 }
 
-window.ShieldCircle.TOTAL_LEVELS = 3;
+window.ShieldCircle.TOTAL_LEVELS = 4;
 
 window.ShieldCircle.LEVEL_CONFIGS = {
   1: {
@@ -283,6 +283,88 @@ window.ShieldCircle.LEVEL_CONFIGS = {
         projectileSpeedB: 185,
         targets: makeTargets(ringPositions(3, 290, 200, -Math.PI / 2), 3),
         dynamicHazards: [{ orbitRadius: 180, angle: 0.5, angularSpeed: 0.95, radius: 19 }],
+      },
+    ],
+  },
+
+  4: {
+    id: 4,
+    name: "LEVEL 4 · PRECISION GAUNTLET",
+    introDesc:
+      "Tighter shield arc, hexagonal emitter rings, and high-speed dual/triple target volleys.",
+    coreHp: 5,
+    shieldArc: Math.PI * 0.34,
+    sweetArc: Math.PI * 0.14,
+    stages: [
+      {
+        title: "RAPID PULSE",
+        hint: "6-emitter hex ring firing fast pulses. Rotate cleanly!",
+        mode: "blocks",
+        goalBlocks: 8,
+        fireInterval: 1.02,
+        projectileSpeed: 245,
+        emitters: ringPositions(6, 305, 210, 0),
+        pattern: "zigzag_direct",
+      },
+      {
+        title: "DOUBLE RING",
+        hint: "3 hazards + static deflectors. Stay sharp!",
+        mode: "blocks",
+        goalBlocks: 8,
+        fireInterval: 1.08,
+        projectileSpeed: 245,
+        emitters: [
+          { x: 145, y: 125 },
+          { x: 755, y: 125 },
+          { x: 145, y: 475 },
+          { x: 755, y: 475 },
+        ],
+        staticObstacles: [
+          { x: 315, y: 205, radius: 22, role: "deflector" },
+          { x: 585, y: 395, radius: 22, role: "deflector" },
+        ],
+        dynamicHazards: [
+          { orbitRadius: 175, angle: 0, angularSpeed: 1.05, radius: 18 },
+          { orbitRadius: 175, angle: (Math.PI * 2) / 3, angularSpeed: 1.05, radius: 18 },
+          { orbitRadius: 175, angle: (Math.PI * 4) / 3, angularSpeed: 1.05, radius: 18 },
+        ],
+        pattern: "deflector_mix",
+      },
+      {
+        title: "SPLIT STRIKE",
+        hint: "Reinforced dual targets (5 HP each) + fast counter hazards!",
+        mode: "targets",
+        fireInterval: 2.0,
+        projectileSpeedA: 280,
+        projectileSpeedB: 185,
+        targets: makeTargets(
+          [
+            { x: 150, y: 300 },
+            { x: 750, y: 300 },
+          ],
+          5
+        ),
+        staticObstacles: [
+          { x: 450, y: 150, radius: 21, role: "deflector" },
+          { x: 450, y: 450, radius: 21, role: "deflector" },
+        ],
+        dynamicHazards: [
+          { orbitRadius: 182, angle: 0.8, angularSpeed: -1.15, radius: 19 },
+          { orbitRadius: 182, angle: Math.PI + 0.8, angularSpeed: -1.15, radius: 19 },
+        ],
+      },
+      {
+        title: "HEX BARRAGE",
+        hint: "3 targets + dual hazards. Hit center green for bonus score!",
+        mode: "targets",
+        fireInterval: 2.15,
+        projectileSpeedA: 285,
+        projectileSpeedB: 190,
+        targets: makeTargets(ringPositions(3, 295, 200, Math.PI / 6), 4),
+        dynamicHazards: [
+          { orbitRadius: 178, angle: 0, angularSpeed: 1.1, radius: 18 },
+          { orbitRadius: 178, angle: Math.PI, angularSpeed: 1.1, radius: 18 },
+        ],
       },
     ],
   }
