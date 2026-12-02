@@ -168,6 +168,11 @@ body {
   transform: scale(0.97);
 }
 
+.hud-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
 .hud-btn-primary {
   border-color: rgba(56, 189, 248, 0.45);
   color: var(--cyan-bright);
