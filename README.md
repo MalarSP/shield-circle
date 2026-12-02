@@ -2,6 +2,14 @@
 
 A single-screen 2D HTML5 Canvas arcade game where you rotate an orbital shield around a central core to block incoming projectiles across 5 escalating levels.
 
+## Project Structure
+- `index.html` — Single-screen stage, HUD bar, and modal overlays
+- `style.css` — Dark arcade styling and pop animations
+- `src/sprites.js` — Procedural offscreen 2D sprites
+- `src/audio.js` — Web Audio API sound effects
+- `src/levels.js` — 5-level arena and wave configurations
+- `src/game.js` — Core loop, collision detection, and HUD state sync
+
 ## Levels
 1. **Level 1 · Core Calibration**: Direct corridor blocks, cardinal sweeps, and static obstacle bounces.
 2. **Level 2 · Dual Targets & Hazards**: Dual simultaneous target nodes and orbiting dynamic hazards.
